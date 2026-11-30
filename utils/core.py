@@ -163,8 +163,8 @@ async def download_file(
         except StopIteration:
             return True
 
-        # Check for file size limit (Increased to 20 GB)
-        if check_size and status.total_size_bytes > 20 * 1024 * 1024 * 1024: # More than 20 GB
+        # Check for file size limit (Increased to 40 GB)
+        if check_size and status.total_size_bytes > 40 * 1024 * 1024 * 1024: # More than 40 GB
             await asyncio.to_thread(aria2_service.remove_all_downloads, force=True)
             file_utils.clear_current_dl()
             file_utils.clear_temp()
