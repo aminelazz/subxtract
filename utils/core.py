@@ -158,9 +158,8 @@ async def download_file(
     file_utils.save_current_dl(gid=gid, user_id=str(ctx.author.id), guild_id=str(ctx.guild_id))
     try:
         progress = aria2_service.track_progress(gid)
-        try:
-            status = await asyncio.to_thread(next, progress)
-        except StopIteration:
+        status = await asyncio.to_thread(next, progress, None)
+        if status is None:
             return True
 
         # Check for file size limit (Increased to 40 GB)

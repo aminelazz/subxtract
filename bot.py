@@ -20,7 +20,6 @@ cast(dict[int, Any], TYPE_CHANNEL_MAPPING).setdefault(20, GuildChannel)
 # interactions.py reconnects cleanly instead of stopping the shard.
 _orig_ws_send = WebsocketClient.send
 
-
 async def _safe_ws_send(self, *args, **kwargs):
     try:
         return await _orig_ws_send(self, *args, **kwargs)
