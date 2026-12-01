@@ -21,7 +21,7 @@ from utils.logger import get_logger
 logger = get_logger("web.server")
 
 templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
-MAX_DOWNLOAD_SIZE = 20 * 1024 * 1024 * 1024
+MAX_DOWNLOAD_SIZE = 35 * 1024 * 1024 * 1024 # 35 GB
 
 
 class Aria2RpcError(RuntimeError):
@@ -186,7 +186,7 @@ async def submit_torrent_selection(
         if _selected_size(data) > MAX_DOWNLOAD_SIZE:
             raise HTTPException(
                 status_code=400,
-                detail="The selected files exceed the 20 GB download limit.",
+                detail="The selected files exceed the 35 GB download limit.",
             )
         aria2: Aria2RpcClient = app.state.aria2
         await aria2.changeOption(gid, {"select-file": ",".join(map(str, selected))})
