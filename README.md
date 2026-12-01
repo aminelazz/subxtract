@@ -334,7 +334,7 @@ The tunnel URL is saved at:
 Stop the service with `docker compose down`.
 
 When selection is enabled, the torrent remains paused until the user submits
-the selection page. The 40 GB size check is performed after selection, before
+the selection page. The 35 GB size check is performed after selection, before
 the selected torrent files continue downloading.
 
 To build the image from a specific repository branch instead of using the

@@ -162,15 +162,15 @@ async def download_file(
         if status is None:
             return True
 
-        # Check for file size limit (Increased to 40 GB)
-        if check_size and status.total_size_bytes > 40 * 1024 * 1024 * 1024: # More than 40 GB
+        # Check for file size limit (Increased to 35 GB)
+        if check_size and status.total_size_bytes > 35 * 1024 * 1024 * 1024: # More than 35 GB
             await asyncio.to_thread(aria2_service.remove_all_downloads, force=True)
             file_utils.clear_current_dl()
             file_utils.clear_temp()
             await message.edit(
-                content="Error: The file size exceeds 20GB. Please download smaller files."
+                content="Error: The file size exceeds 35GB. Please download smaller files."
             )
-            logger.error("The file size exceeds 20GB for GID: %s", gid)
+            logger.error("The file size exceeds 35GB for GID: %s", gid)
             return False
 
         # Check for errors in status
