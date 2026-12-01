@@ -392,7 +392,7 @@
     setStatus("Submitting selection…");
     try {
       const response = await fetch(`/app/files/torrent?gid=${encodeURIComponent(gid)}&pin=${encodeURIComponent(pin)}&mode=selection`, { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(tree) });
-      const result = await response.json(); if (!response.ok || result.error) throw new Error(result.message || "Unable to submit selection.");
+      const result = await response.json(); if (!response.ok || result.error) throw new Error(result.message || result.detail || "Unable to submit selection.");
       setStatus("Your selection has been submitted successfully.", "success");
     } catch (error) { setStatus(error.message, "error"); }
   });
