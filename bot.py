@@ -1,12 +1,8 @@
 """Main bot file to run the Discord bot."""
 
 import pkgutil
-from typing import Any, cast
 
-import aiohttp
 from interactions import Activity, ActivityType, Client, Intents, listen
-from interactions.api.gateway.websocket import WebsocketClient
-from interactions.models.discord.channel import TYPE_CHANNEL_MAPPING, GuildChannel
 from config import DISCORD_TOKEN
 from utils.core import get_logger
 
