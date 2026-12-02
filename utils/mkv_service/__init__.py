@@ -262,7 +262,8 @@ class MKVService:
     @staticmethod
     def extract_subtitles(
         file_path: str,
-        output_dir: Path = Path(EXTRACT_DIR)
+        output_dir: Path = Path(EXTRACT_DIR),
+        info: MKVMergeReturnType | None = None,
     ) -> MKVExtractReturnType | None:
         """
         Extracts subtitles from the MKV file to the specified output directory.
@@ -270,6 +271,7 @@ class MKVService:
         Args:
             file_path (str): The path to the MKV file.
             output_dir (Path): The directory to save extracted subtitles.
+            info (MKVMergeReturnType | None): Optional pre-fetched MKV metadata from mkvmerge.
 
         Returns:
             dict[str, Path|int] | None: A dictionary containing the paths of the extracted subtitle files and their count,
@@ -280,7 +282,8 @@ class MKVService:
         
         try:
             os.makedirs(output_dir, exist_ok=True)
-            info = MKVService.get_mkv_formatted_info(file_path)
+            if info is None:
+                info = MKVService.get_mkv_formatted_info(file_path)
 
             if not info:
                 return None
@@ -375,13 +378,18 @@ class MKVService:
             return None
 
     @staticmethod
-    def extract_attachments(file_path: str, output_dir: Path = Path(EXTRACT_DIR)) -> MKVExtractReturnType | None:
+    def extract_attachments(
+        file_path: str,
+        output_dir: Path = Path(EXTRACT_DIR),
+        info: MKVMergeReturnType | None = None,
+    ) -> MKVExtractReturnType | None:
         """
         Extracts attachments from the MKV file to the specified output directory.
         
         Args:
             file_path (str): The path to the MKV file.
             output_dir (Path): The directory to save extracted attachments.
+            info (MKVMergeReturnType | None): Optional pre-fetched MKV metadata from mkvmerge.
 
         Returns:
             MKVExtractReturnType | None: An instance of MKVExtractReturnType containing the path of the extracted
@@ -392,7 +400,8 @@ class MKVService:
 
         try:
             os.makedirs(output_dir, exist_ok=True)
-            info = MKVService.get_mkv_formatted_info(file_path)
+            if info is None:
+                info = MKVService.get_mkv_formatted_info(file_path)
 
             if not info:
                 return None
@@ -472,13 +481,18 @@ class MKVService:
             return None
 
     @staticmethod
-    def extract_chapters(file_path: str, output_dir: Path = Path(EXTRACT_DIR)) -> MKVExtractReturnType | None:
+    def extract_chapters(
+        file_path: str,
+        output_dir: Path = Path(EXTRACT_DIR),
+        info: MKVMergeReturnType | None = None,
+    ) -> MKVExtractReturnType | None:
         """
         Extracts chapters from the MKV file to the specified output directory.
         
         Args:
             file_path (str): The path to the MKV file.
             output_dir (Path): The directory to save extracted chapters.
+            info (MKVMergeReturnType | None): Optional pre-fetched MKV metadata from mkvmerge.
 
         Returns:
             MKVExtractReturnType | None: An instance of MKVExtractReturnType containing the path
@@ -489,7 +503,8 @@ class MKVService:
 
         try:
             os.makedirs(output_dir, exist_ok=True)
-            info = MKVService.get_mkv_formatted_info(file_path)
+            if info is None:
+                info = MKVService.get_mkv_formatted_info(file_path)
 
             if not info:
                 return None
@@ -530,13 +545,18 @@ class MKVService:
             return None
 
     @staticmethod
-    def extract_audio(file_path: str, output_dir: Path = Path(EXTRACT_DIR)) -> MKVExtractReturnType | None:
+    def extract_audio(
+        file_path: str,
+        output_dir: Path = Path(EXTRACT_DIR),
+        info: MKVMergeReturnType | None = None,
+    ) -> MKVExtractReturnType | None:
         """
         Extracts audio tracks from the MKV file to the specified output directory.
         
         Args:
             file_path (str): The path to the MKV file.
             output_dir (Path): The directory to save extracted audio.
+            info (MKVMergeReturnType | None): Optional pre-fetched MKV metadata from mkvmerge.
 
         Returns:
             MKVExtractReturnType | None: An instance of MKVExtractReturnType containing the paths of
@@ -548,7 +568,8 @@ class MKVService:
 
         try:
             os.makedirs(output_dir, exist_ok=True)
-            info = MKVService.get_mkv_formatted_info(file_path)
+            if info is None:
+                info = MKVService.get_mkv_formatted_info(file_path)
 
             if not info:
                 return None
@@ -650,18 +671,24 @@ class MKVService:
             return None
 
     @staticmethod
-    def extract_tracks(file_path: str, output_dir: Path = Path(EXTRACT_DIR)):
+    def extract_tracks(
+        file_path: str,
+        output_dir: Path = Path(EXTRACT_DIR),
+        info: MKVMergeReturnType | None = None,
+    ):
         """Extracts tracks from the MKV file to the specified output directory.
         
         Args:
-            filepath (str): The path to the MKV file.
+            file_path (str): The path to the MKV file.
             output_dir (Path): The directory to save extracted tracks.
+            info (MKVMergeReturnType | None): Optional pre-fetched MKV metadata from mkvmerge.
         """
 
         logger = get_logger("mkv_service.extract_tracks")
 
         os.makedirs(output_dir, exist_ok=True)
-        info = MKVService.get_mkv_formatted_info(file_path)
+        if info is None:
+            info = MKVService.get_mkv_formatted_info(file_path)
 
         if not info:
             return []

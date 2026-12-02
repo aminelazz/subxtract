@@ -230,6 +230,8 @@ def _extract_single_mkv(
         )
 
     info = mkv_service_class.get_mkv_formatted_info(file)
+    if not info:
+        return extracted_subs, extracted_attachments, extracted_audio, chapters
 
     # Extract based on type
     if extraction_type in ["subtitles", "all", "all_without_audio"]:
